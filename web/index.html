@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>知乎创作回顾</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#report" data-nav="report" aria-label="知乎创作回顾首页">
+        <span class="brand-mark" aria-hidden="true">知</span>
+        <span class="brand-title">知乎创作回顾</span>
+      </a>
+      <nav class="side-nav" aria-label="工作区">
+        <p class="side-label">工作区</p>
+        <a href="#report" data-nav="report"><span class="nav-icon icon-report" aria-hidden="true"></span>回顾报告</a>
+        <a href="#tasks" data-nav="tasks"><span class="nav-icon icon-tasks" aria-hidden="true"></span>导入任务</a>
+        <a href="#settings" data-nav="settings"><span class="nav-icon icon-settings" aria-hidden="true"></span>连接与设置</a>
+      </nav>
+      <div class="side-footer">
+        <div class="local-label"><span aria-hidden="true"></span>本地工作区</div>
+        <p>报告与创作资料保存在本机</p>
+      </div>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+      <header class="topbar">
+        <span id="location-label">回顾报告</span>
+        <div class="top-actions">
+          <a id="connection-status" class="connection-status" href="#settings" data-nav="settings"><span aria-hidden="true"></span>正在连接本地服务</a>
+          <button id="top-new" type="button" class="button primary small" disabled><span aria-hidden="true">＋</span> 新建导入</button>
+        </div>
+      </header>
+      <div class="content">
+        <div id="global-message" class="notice" role="status" hidden></div>
+        <section id="view-report" class="view" aria-label="回顾报告">
+          <div id="report-content" aria-busy="true">
+            <div class="empty surface"><h1>正在打开工作区</h1><p>正在读取本地任务与报告。</p></div>
+          </div>
+        </section>
+
+        <section id="view-tasks" class="view" aria-labelledby="tasks-heading" hidden>
+          <div class="page-heading">
+            <h1 id="tasks-heading">导入任务</h1>
+            <p>查看我的创作、历史任务与作品清单。</p>
+          </div>
+          <div id="task-overview" tabindex="-1" hidden></div>
+          <section class="section-spaced" aria-labelledby="history-heading">
+            <div class="section-heading"><div><h2 id="history-heading">历史任务</h2><p id="history-summary">查看每次导入的范围与状态。</p></div><button type="button" id="refresh-runs" class="button secondary small" disabled>刷新</button></div>
+            <div id="task-list"></div>
+          </section>
+          <div id="task-works" class="section-spaced" tabindex="-1" hidden></div>
+        </section>
+
+        <section id="view-settings" class="view" aria-labelledby="settings-heading" hidden>
+          <div class="page-heading">
+            <h1 id="settings-heading">连接与设置</h1>
+            <p>用知乎开放平台访问自己的公开创作，自选本地或远程模型。</p>
+          </div>
+          <div class="settings-grid">
+            <section class="surface section-panel" aria-labelledby="connection-heading">
+              <div class="section-heading"><div><h2 id="connection-heading">连接知乎</h2><p>在开放平台登录知乎账号并申请 Access Secret。</p></div></div>
+              <a class="text-link external" href="https://developer.zhihu.com/profile" target="_blank" rel="noopener noreferrer">打开知乎开放平台个人中心 <span aria-hidden="true">↗</span></a>
+              <p id="credential-state" class="credential-state">正在读取连接状态</p>
+              <form id="connection-form">
+                <label class="field"><span>Access Secret</span><input id="secret" name="secret" type="password" autocomplete="off" required spellcheck="false" placeholder="粘贴你的 Access Secret"></label>
+                <label class="check"><input id="remember" name="remember" type="checkbox"><span>在本机记住连接</span></label>
+                <p class="field-hint">取消勾选时，重启应用后需要重新提供凭证。</p>
+                <div class="form-actions">
+                  <button id="connect" class="button primary" type="submit" disabled>验证并连接</button>
+                  <button id="reauthorize" class="button primary" type="submit" disabled hidden>验证原凭证</button>
+                  <button id="clear-connection" class="button quiet danger-text" type="button" hidden>清除凭证</button>
+                </div>
+                <div id="connection-message" class="notice inline-notice" role="status" hidden></div>
+              </form>
+            </section>
+            <section class="surface section-panel faq" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">常见问题</h2>
+              <details><summary>报告会覆盖哪些创作？</summary><p>导入按发布时间筛选公开回答和专栏文章。遇到知乎额度限制，可在任务页查看导入进度和预计续跑时间。</p></details>
+              <details><summary>正文会发送给谁？</summary><p>应用从知乎读取正文并保存在本机。启动远程分析前会显示接收地址和需要发送的作品资料。Access Secret 用于知乎鉴权。</p></details>
+              <details><summary>如何清除凭证和任务？</summary><p>在此页清除知乎凭证，在导入任务中删除对应任务及其报告。若应用提示有任务正在使用连接，请先停止相关任务。</p></details>
+            </section>
+            <section class="surface section-panel model-panel" aria-labelledby="model-heading">
+              <div class="section-heading"><div><h2 id="model-heading">推理设置</h2><p>可用知乎直答总结作品，也可以连接自己的模型服务。</p></div></div>
+              <form id="config-form">
+                <label class="field"><span>推理服务</span><select name="provider"><option value="zhida">知乎直答（使用已连接的知乎账号）</option><option value="custom">自定义模型 API</option></select></label>
+                <p id="zhida-hint" class="field-hint">连接知乎后即可启用。每次成功的推理请求使用一次直答额度，免费额度用完后可能从知乎账户余额扣费。</p>
+                <fieldset id="custom-model-fields" class="fields-grid" hidden disabled>
+                  <label class="field"><span>API 地址</span><input name="base_url" type="url" placeholder="https://api.example.com/v1" required spellcheck="false" autocomplete="off"></label>
+                  <label class="field"><span>模型名称</span><input name="model" type="text" placeholder="输入服务提供的模型名称" required spellcheck="false" autocomplete="off"></label>
+                  <label class="field full-width"><span>模型 API Key</span><input name="api_key" type="password" placeholder="本机服务可留空" autocomplete="off" spellcheck="false" aria-describedby="key-hint"><small id="key-hint">使用本机服务时可留空。</small></label>
+                  <label class="check full-width"><input name="remember_key" type="checkbox" checked><span>新填写的 API Key 保存在本机</span></label>
+                </fieldset>
+                <details class="model-advanced"><summary>高级设置</summary>
+                  <div class="fields-grid">
+                    <label class="field"><span>请求超时（秒）</span><input name="timeout" type="number" min="1" max="300" step="1" required value="60"></label>
+                    <label class="field"><span>最大并发</span><input name="concurrency" type="number" min="1" max="16" step="1" required value="3"></label>
+                  </div>
+                </details>
+                <p id="model-test-hint" class="field-hint">测试发送一段内置文本，用于检查连接和输出格式。</p>
+                <div class="form-actions">
+                  <button id="save-config" class="button primary" type="submit" disabled>保存设置</button>
+                  <button id="test-config" class="button secondary" type="button" disabled>测试模型</button>
+                  <button id="clear-model" class="button quiet danger-text" type="button" hidden>清除设置与密钥</button>
+                </div>
+                <div id="config-message" class="notice inline-notice" role="status" hidden></div>
+              </form>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="new-run-dialog" class="new-run-dialog" aria-labelledby="new-run-heading">
+    <div class="work-dialog-header">
+      <div><h2 id="new-run-heading">新建导入</h2><p class="field-hint">按作品发布时间筛选公开回答和专栏文章，日期以北京时间为准。</p></div>
+      <form method="dialog"><button class="button secondary small" aria-label="关闭新建导入">关闭</button></form>
+    </div>
+    <div class="dialog-inner">
+      <form id="run-form">
+        <fieldset class="range-fieldset">
+          <legend class="sr-only">创作时间范围</legend>
+          <label class="range-option"><input type="radio" name="range" value="year_to_date" checked><span><strong>今年以来</strong><small>从今年 1 月 1 日起</small></span></label>
+          <label class="range-option"><input type="radio" name="range" value="rolling_year"><span><strong>近一年</strong><small>从此刻往前推一个日历年</small></span></label>
+        </fieldset>
+        <label class="field framework-field">
+          <span>年终总结框架</span>
+          <select id="run-framework" name="framework_id">
+            <option value="auto">智能匹配内容趋势（推荐）</option>
+          </select>
+          <small id="run-framework-hint">系统会根据这一年的主题演变与写作形态，自动挑选最契合的温暖长文框架。</small>
+        </label>
+        <p id="run-form-hint" class="field-hint">连接知乎后可导入自己的创作。</p>
+        <div class="form-actions">
+          <button id="start-real" class="button primary" type="submit" disabled>导入我的创作 <span aria-hidden="true">→</span></button>
+          <button id="start-demo" class="button secondary" type="button" disabled>运行演示</button>
+          <a id="go-connect" class="text-link" href="#settings" data-nav="settings">连接知乎</a>
+        </div>
+        <div id="run-form-message" class="notice inline-notice" role="status" hidden></div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="action-dialog" aria-labelledby="action-title">
+    <div class="dialog-inner">
+      <h2 id="action-title"></h2>
+      <p id="action-description"></p>
+      <form method="dialog" class="form-actions">
+        <button class="button secondary" value="dismiss" autofocus>返回</button>
+        <button id="action-confirm" class="button primary" value="confirm"></button>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="work-dialog" class="work-dialog" aria-labelledby="work-dialog-title">
+    <div class="work-dialog-header">
+      <div><p id="work-dialog-meta" class="eyebrow"></p><h2 id="work-dialog-title">作品</h2></div>
+      <form method="dialog"><button class="button secondary small" aria-label="关闭作品详情">关闭</button></form>
+    </div>
+    <div id="work-dialog-content" class="work-dialog-content" tabindex="-1"></div>
+  </dialog>
+</body>
+</html>
